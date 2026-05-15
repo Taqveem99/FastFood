@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NEBULA BURGER </title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍔</text></svg>">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 (includes TikTok) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Vanilla Tilt -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            font-family: 'Inter', sans-serif;
+            color: #f8f4eb;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #ffb800;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease, width 0.2s, height 0.2s;
+            backdrop-filter: invert(0.2);
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: #ffb800;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: 0.05s linear;
+        }
+
+        a,
+        button,
+        .swiper-slide,
+        .card,
+        .category-item {
+            cursor: none !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #151515;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ffb800;
+            border-radius: 10px;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 184, 0, 0.2);
+            border-radius: 32px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .glass-card:hover {
+            border-color: #ffb800;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 184, 0, 0.3);
+        }
+
+        .navbar-glass {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 184, 0, 0.3);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #ffb800 !important;
+            text-shadow: 0 0 6px #ffb800;
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #ffb800, #ff7b00);
+            border: none;
+            color: #050505;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 40px;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(255, 184, 0, 0.5);
+        }
+
+        .food-card {
+            background: rgba(21, 21, 21, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 40px;
+            padding: 20px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 184, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .food-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #ffb800;
+            box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 184, 0, 0.4);
+        }
+
+        .food-img img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 32px;
+            transition: transform 0.6s;
+        }
+
+        .food-card:hover .food-img img {
+            transform: scale(1.1);
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffb800;
+        }
+
+
+        /* Wishlist Drawer */
+        .offcanvas {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            border-left: 2px solid #ffb800;
+        }
+
+        .wishlist-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 12px;
+            padding: 12px;
+        }
+
+        /* Footer */
+        .footer-glow a {
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .footer-glow a:hover {
+            color: #ffb800 !important;
+            text-shadow: 0 0 10px #ffb800;
+            transform: translateY(-3px);
+        }
+
+        .social-icon {
+            font-size: 1.8rem;
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+            color: #ffb800 !important;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem !important;
+            }
+
+            .custom-cursor {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        .floating-particle {
+            position: fixed;
+            background: radial-gradient(circle, #ffb800, transparent);
+            filter: blur(8px);
+            border-radius: 50%;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .chef-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .chef-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffb800;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader-container" id="preloader"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:#050505; z-index:10000; display:flex; justify-content:center; align-items:center; flex-direction:column;">
+        <div class="text-center">
+            <i class="fas fa-hamburger fa-4x" style="color:#ffb800; animation: bounce 0.6s infinite alternate;"></i>
+            <div class="progress mt-3" style="width:200px; height:4px; background:#222;">
+                <div class="progress-bar bg-warning" id="loaderProgress" style="width:0%"></div>
+            </div>
+            <p class="mt-3 text-gold">ASSEMBLING COSMIC RANDOM MENU...</p>
+        </div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#" style="color:#ffb800;"><i class="fas fa-meteor"></i>
+                NEBULA<span style="color:#f8f4eb;">BURGER</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3">
+                    <li class="nav-item"><a class="nav-link text-white" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#menu">Random Menu</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#chef">Chef's Table</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#reserve">Reserve</a></li>
+                </ul>
+                <div class="d-flex gap-3">
+                    <i class="fas fa-search text-white fs-5" style="cursor:pointer" id="searchIcon"></i>
+                    <i class="fas fa-heart text-warning fs-5 position-relative" style="cursor:pointer"
+                        id="wishlistIconBtn">
+                        <span id="wishCount"
+                            class="position-absolute top-0 start-100 translate-middle badge bg-danger rounded-pill">0</span>
+                    </i>
+                    <i class="fas fa-shopping-bag text-white fs-5" style="cursor:pointer" id="cartIcon"></i>
+                    <i class="fas fa-moon text-white fs-5" style="cursor:pointer" id="darkToggle"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Premium Hero Section -->
+    <section id="home" class="min-vh-100 d-flex align-items-center" style="position:relative; overflow:hidden; padding-top: 100px;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                    <h1 class="display-1 fw-bold" style="font-family:'Cormorant Garamond'; line-height: 1.1; text-shadow: 0 4px 15px rgba(0,0,0,0.8);">COSMIC <br><span class="text-warning">PREMIUM</span></h1>
+                    <p class="fs-4 mt-3 text-light" style="text-shadow: 0 2px 10px rgba(0,0,0,0.8);">Experience zero-gravity flavor with our handcrafted gourmet selection.</p>
+                    <button class="btn-gold btn-lg mt-4 magnetic-btn" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Explore Menu <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="food-card" style="padding: 0;">
+                                <div class="position-relative">
+                                    <img src="./Images/Truffle Mushroom Burger.avif" class="w-100 object-fit-cover" style="height: 300px; border-radius: 32px;" alt="Signature Burger">
+                                    <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); border-radius: 0 0 32px 32px;">
+                                        <h3 class="text-white mb-0">Signature Truffle Burger</h3>
+                                        <p class="text-warning fw-bold fs-4 mb-0">$24.99</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="food-card" style="padding: 0;">
+                                <div class="position-relative">
+                                    <img src="./Images/Woodfired Pizza.avif" class="w-100 object-fit-cover" style="height: 200px; border-radius: 32px;" alt="Woodfired Pizza">
+                                    <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); border-radius: 0 0 32px 32px;">
+                                        <h5 class="text-white mb-0">Woodfired Pizza</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="food-card" style="padding: 0;">
+                                <div class="position-relative">
+                                    <img src="./Images/Banana Caramel Milkshake.webp" class="w-100 object-fit-cover" style="height: 200px; border-radius: 32px;" alt="Cosmic Shakes">
+                                    <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); border-radius: 0 0 32px 32px;">
+                                        <h5 class="text-white mb-0">Banana Caramel Milkshake</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mt-5 pt-5" id="menu">
+        <!-- Category Section -->
+        <div class="row g-4 mb-5 justify-content-center">
+            <div class="col-6 col-md-2 text-center category-filter" data-category="all" style="cursor: pointer;">
+                <div class="glass-card py-3" style="border-color: #ffb800;"><i class="fas fa-th-large fa-3x mb-2" style="color:#ffb800"></i>
+                    <h5>All Menu</h5>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center category-filter" data-category="Burgers" style="cursor: pointer;">
+                <div class="glass-card py-3"><i class="fas fa-hamburger fa-3x mb-2"></i>
+                    <h5>Burgers</h5>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center category-filter" data-category="Pizzas" style="cursor: pointer;">
+                <div class="glass-card py-3"><i class="fas fa-pizza-slice fa-3x mb-2"></i>
+                    <h5>Pizza</h5>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center category-filter" data-category="Drinks" style="cursor: pointer;">
+                <div class="glass-card py-3"><i class="fas fa-mug-hot fa-3x mb-2"></i>
+                    <h5>Drinks</h5>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center category-filter" data-category="Desserts" style="cursor: pointer;">
+                <div class="glass-card py-3"><i class="fas fa-cake-candles fa-3x mb-2"></i>
+                    <h5>Desserts</h5>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center category-filter" data-category="Sides" style="cursor: pointer;">
+                <div class="glass-card py-3"><i class="fas fa-drumstick-bite fa-3x mb-2"></i>
+                    <h5>Sides</h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="row g-4 mb-5"></div>
+
+        <!-- Chef's Table (Randomized) -->
+        <section id="chef" class="my-5">
+            <h2 class="display-4 text-center mb-4">✨ Celestial Chefs Table ✨</h2>
+            <div class="row" id="chefRandomContainer">
+                <!-- injected via JS with random chefs -->
+            </div>
+        </section>
+
+        <!-- Why Choose Us / Stats -->
+        <div class="row my-5">
+            <div class="col-md-4 text-center">
+                <div class="glass-card p-4"><i class="fas fa-rocket fa-3x text-warning"></i>
+                    <h3 class="mt-3">Drone Delivery</h3>
+                    <p>Under 15min</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="glass-card p-4"><i class="fas fa-gem fa-3x text-warning"></i>
+                    <h3>Wagyu & Truffle</h3>
+                    <p>Premium ingredients</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="glass-card p-4"><i class="fas fa-leaf fa-3x text-warning"></i>
+                    <h3>Zero Waste</h3>
+                    <p>Sustainable cosmos</p>
+                </div>
+            </div>
+        </div>
+        <!-- Counters -->
+        <div class="row stats-row text-center py-5">
+            <div class="col-3">
+                <h2 class="counter" data-target="15200">0</h2>
+                <p>Happy Customers</p>
+            </div>
+            <div class="col-3">
+                <h2 class="counter" data-target="64">0</h2>
+                <p>Random Items</p>
+            </div>
+            <div class="col-3">
+                <h2 class="counter" data-target="12">0</h2>
+                <p>Chef Awards</p>
+            </div>
+            <div class="col-3">
+                <h2 class="counter" data-target="99">0</h2>
+                <p>Satisfaction</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Reservation Form -->
+    <section id="reserve" class="container my-5">
+        <div class="glass-card p-5">
+            <h2 class="text-center">Interstellar Table Reservation</h2>
+            <form id="reserveForm" class="row g-4 mt-3">
+                <div class="col-md-6"><input type="text" placeholder="Your Name" class="form-control bg-dark text-white"
+                        required></div>
+                <div class="col-md-6"><input type="email" placeholder="Email" class="form-control bg-dark text-white">
+                </div>
+                <div class="col-md-4"><input type="date" class="form-control bg-dark text-white"></div>
+                <div class="col-md-4"><input type="time" class="form-control bg-dark text-white"></div>
+                <div class="col-md-4"><select class="form-select bg-dark text-white">
+                        <option>2 Guests</option>
+                        <option>4 Guests</option>
+                        <option>6+</option>
+                    </select></div>
+                <div class="col-12"><button class="btn-gold w-100">Book Luxury Table</button></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <div class="container my-5">
+        <h2 class="display-5 text-center mb-5">Galactic Feedback</h2>
+        <div class="row g-4" id="randomTestimonials">
+            <!-- Will be injected via JS -->
+        </div>
+    </div>
+
+    <!-- Instagram Gallery -->
+    <div class="container mb-5">
+        <h2 class="text-center">@NEBULA_BURGER INSTAGRAM</h2>
+        <div class="row g-2">
+            <div class="col-4"><img src="./Images/1.jpg"
+                    class="img-fluid rounded"></div>
+            <div class="col-4"><img src="./Images/2.jpg"
+                    class="img-fluid rounded"></div>
+            <div class="col-4"><img src="./Images/3.jpg"
+                    class="img-fluid rounded"></div>
+        </div>
+    </div>
+
+    <!-- Newsletter & FAQ -->
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-6 glass-card p-4">
+                <h3>Subscribe to Nebula</h3>
+                <div class="input-group"><input type="email" class="form-control bg-dark" placeholder="Email"><button
+                        class="btn-gold">Join</button></div>
+            </div>
+            <div class="col-md-6 glass-card p-4">
+                <h3>Cosmic FAQ</h3>
+                <p><i class="fas fa-question-circle"></i> Drone delivery in under 15 min</p>
+                <p><i class="fas fa-gem"></i> 100% premium Wagyu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BEAUTIFUL FOOTER with Social Icons -->
+    <footer class="glass-card mt-5 py-5 px-4 footer-glow">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <h3 class="text-warning"><i class="fas fa-meteor"></i> NEBULA BURGER</h3>
+                    <p>Redefining fast food with interstellar ingredients and zero-gravity flavor. Since 2026.</p>
+                    <div class="d-flex mt-3">
+                        <a href="#" class="social-icon text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon text-white me-3"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-icon text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/+923018570942" class="social-icon text-white me-3"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-linkden"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#menu" class="text-white text-decoration-none">Random Menu</a></li>
+                        <li><a href="#chef" class="text-white text-decoration-none">Chef's Table</a></li>
+                        <li><a href="#reserve" class="text-white text-decoration-none">Reservation</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-map-marker-alt text-warning"></i> Peshawar</p>
+                    <p><i class="fas fa-phone-alt text-warning"></i> +92 301 8570 942</p>
+                    <p><i class="fas fa-envelope text-warning"></i> taqveemulhaq97@gmail.com.com</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Opening Hours</h5>
+                    <p>Mon - Sun: 11:00 - 23:00<br>Drone Delivery: 24/7</p>
+                    <div class="mt-2"><i class="fab fa-whatsapp text-success fs-4"></i> <span>Order via WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-warning">
+            <div class="text-center pt-3">© 2026 NEBULA BURGER — Where Taste Meets The Future. All cosmic rights
+                reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Wishlist Drawer (Offcanvas) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistDrawer" aria-labelledby="wishlistDrawerLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="wishlistDrawerLabel"><i class="fas fa-heart text-warning"></i> My Wishlist
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItemsContainer">
+            <p>Your wishlist is empty.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        // ----------------------------------------------
+        // 1. CATEGORIZED MENU ITEMS
+        // ----------------------------------------------
+        const menuData = [
+            { id: 1, name: "Classic Cheeseburger", price: 12.99, rating: 4.5, img: "./Images/BeefBurger.jpg", category: "Burgers" },
+            { id: 2, name: "Double Bacon Burger", price: 16.99, rating: 4.8, img: "./Images/Double Bacon Burger.jpg", category: "Burgers" },
+            { id: 3, name: "Truffle Mushroom Burger", price: 18.99, rating: 4.9, img: "./Images/Truffle Mushroom Burger.avif", category: "Burgers" },
+            { id: 4, name: "Spicy Chicken Burger", price: 14.99, rating: 4.6, img: "./Images/Spicy Chicken Burger.avif", category: "Burgers" },
+            { id: 5, name: "Margherita Pizza", price: 15.99, rating: 4.7, img: "./Images/Margherita Pizza.avif", category: "Pizzas" },
+            { id: 6, name: "Pepperoni Feast", price: 19.99, rating: 4.8, img: "./Images/Pepperoni Feast.avif", category: "Pizzas" },
+            { id: 7, name: "Veggie Supreme", price: 17.99, rating: 4.5, img: "./Images/Veggie Supreme.avif", category: "Pizzas" },
+            { id: 8, name: "BBQ Chicken Pizza", price: 21.99, rating: 4.9, img: "./Images/BBQ Chicken Pizza.avif", category: "Pizzas" },
+            { id: 9, name: "Iced Lemonade", price: 5.99, rating: 4.4, img: "./Images/Iced Lemonade.avif", category: "Drinks" },
+            { id: 10, name: "Chocolate Milkshake", price: 8.99, rating: 4.8, img: "./Images/Chocolate Milkshake.jpg", category: "Drinks" },
+            { id: 11, name: "coke", price: 9.99, rating: 4.6, img: "./Images/coke.jpg", category: "Drinks" },
+            { id: 12, name: "Tropical Smoothie", price: 7.99, rating: 4.7, img: "./Images/Tropical Smoothie.jpg", category: "Drinks" },
+            { id: 13, name: "Chocolate Lava Cake", price: 10.99, rating: 4.9, img: "./Images/Chocolate Lava Cake.avif", category: "Desserts" },
+            { id: 14, name: "New York Cheesecake", price: 11.99, rating: 4.8, img: "./Images/New York Cheesecake.avif", category: "Desserts" },
+            { id: 15, name: "Ice Cream Sundae", price: 8.99, rating: 4.6, img: "./Images/Ice Cream Sundae.jpg", category: "Desserts" },
+            { id: 16, name: "Tiramisu", price: 12.99, rating: 4.9, img: "./Images/Tiramisu.avif", category: "Desserts" },
+            { id: 17, name: "French Fries", price: 6.99, rating: 4.5, img: "./Images/French Fries.avif", category: "Sides" },
+            { id: 18, name: "Onion Rings", price: 7.99, rating: 4.6, img: "./Images/Onion Rings.avif", category: "Sides" },
+            { id: 19, name: "Mozzarella Sticks", price: 9.99, rating: 4.8, img: "./Images/Mozzarella Sticks.jpg", category: "Sides" },
+            { id: 20, name: "Chicken Nuggets", price: 10.99, rating: 4.7, img: "./Images/Chicken Nuggets.avif", category: "Sides" }
+        ];
+
+        function renderMenu(categoryFilter = 'all') {
+            const container = document.getElementById('menu-grid');
+            container.innerHTML = '';
+            
+            const filteredMenu = categoryFilter === 'all' ? menuData : menuData.filter(item => item.category === categoryFilter);
+            
+            if(filteredMenu.length === 0) {
+                container.innerHTML = '<h3 class="text-center w-100 text-warning">No items found for this category.</h3>';
+                return;
+            }
+
+            filteredMenu.forEach(item => {
+                const cardHTML = `
+                <div class="col-sm-6 col-md-4 col-lg-3 menu-item-card">
+                    <div class="food-card h-100 d-flex flex-column" data-product='${JSON.stringify(item)}'>
+                        <div class="food-img mb-3">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <h5 class="mt-auto">${item.name}</h5>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-tag fs-4">$${item.price}</span>
+                            <span><i class="fas fa-star text-warning"></i> ${item.rating}</span>
+                        </div>
+                        <div class="mt-3 d-flex gap-2">
+                            <button class="btn btn-warning flex-grow-1 addToCartBtn fw-bold text-dark">Add <i class="fas fa-cart-plus"></i></button>
+                            <button class="btn btn-outline-light wishlistBtn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            // Re-initialize VanillaTilt for new cards
+            VanillaTilt.init(document.querySelectorAll(".food-card"), { max: 8, speed: 400, glare: true, "max-glare": 0.3 });
+            
+            // Re-initialize hover for custom cursor
+            document.querySelectorAll('.food-card').forEach(el => {
+                el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(1.5)'; });
+                el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; });
+            });
+        }
+
+        // Initialize menu
+        renderMenu();
+
+        // Category Filter Logic
+        document.querySelectorAll('.category-filter').forEach(el => {
+            el.addEventListener('click', function() {
+                // Update active state visuals
+                document.querySelectorAll('.category-filter .glass-card').forEach(card => card.style.borderColor = 'rgba(255, 184, 0, 0.2)');
+                this.querySelector('.glass-card').style.borderColor = '#ffb800';
+                
+                const category = this.getAttribute('data-category');
+                
+                // Add a small fade animation
+                const grid = document.getElementById('menu-grid');
+                grid.style.opacity = '0';
+                setTimeout(() => {
+                    renderMenu(category);
+                    grid.style.transition = 'opacity 0.4s ease';
+                    grid.style.opacity = '1';
+                }, 300);
+            });
+        });
+
+        // Random Chefs Table
+        const chefs = [
+            { name: "Chef Nova Andromeda", specialty: "Molecular Gastronomy", img: "https://randomuser.me/api/portraits/women/68.jpg", bio: "3 Michelin stars, zero gravity cooking pioneer." },
+            { name: "Chef Orion Black", specialty: "Wagyu Universe", img: "https://randomuser.me/api/portraits/men/32.jpg", bio: "Galactic BBQ champion, known for asteroid-aged beef." },
+            { name: "Chef Lyra Solis", specialty: "Vegan Cosmos", img: "https://randomuser.me/api/portraits/women/44.jpg", bio: "Plant-based nebula creations." },
+            { name: "Chef Sirius Flame", specialty: "Flambe & Fire", img: "https://randomuser.me/api/portraits/men/91.jpg", bio: "Master of theatrical cooking." }
+        ];
+        let shuffledChefs = [...chefs].sort(() => 0.5 - Math.random()).slice(0, 3);
+        let chefHTML = "";
+        shuffledChefs.forEach(c => {
+            chefHTML += `<div class="col-md-4 mb-4"><div class="glass-card chef-card"><img src="${c.img}" class="chef-img"><h4>${c.name}</h4><h6 class="text-warning">${c.specialty}</h6><p>${c.bio}</p><i class="fas fa-star-of-life text-warning"></i></div></div>`;
+        });
+        document.getElementById("chefRandomContainer").innerHTML = chefHTML;
+
+        // Random Testimonials
+        const testimonialQuotes = [
+            "Out of this world flavor! The drone delivery is magical.", "Best burger in the galaxy, hands down.", "Nebula Burger changed my life. Truffle fries are insane.", "Incredible ambiance and futuristic taste.", "I dream about the Black Hole Burger every night.", "Cosmic vibes only. 11/10."
+        ];
+        let randomTestis = testimonialQuotes.sort(() => 0.5 - Math.random()).slice(0, 3);
+        let testiHTML = "";
+        randomTestis.forEach(q => {
+            testiHTML += `<div class="col-md-4"><div class="glass-card p-4 text-center h-100 d-flex flex-column justify-content-center"><i class="fas fa-quote-left text-warning fa-2x mb-3"></i><p class="fs-5 mt-2">"${q}"</p><h6 class="mt-auto pt-3 text-warning">- Stellar Foodie</h6></div></div>`;
+        });
+        document.getElementById("randomTestimonials").innerHTML = testiHTML;
+
+        // Wishlist System (clear and visual drawer)
+        let wishlist = JSON.parse(localStorage.getItem('nebula_wishlist')) || [];
+        function updateWishlistUI() {
+            const container = document.getElementById('wishlistItemsContainer');
+            document.getElementById('wishCount').innerText = wishlist.length;
+            if (wishlist.length === 0) { container.innerHTML = '<p class="text-center">✨ Your wishlist is empty. Add some cosmic meals! ✨</p>'; return; }
+            let html = '';
+            wishlist.forEach((item, idx) => {
+                html += `<div class="wishlist-item d-flex justify-content-between align-items-center"><div><img src="${item.img}" width="50" class="rounded me-2"><strong>${item.name}</strong> <span class="text-warning">$${item.price}</span></div><button class="btn btn-sm btn-danger removeWishlistBtn" data-id="${item.id}"><i class="fas fa-trash"></i></button></div>`;
+            });
+            container.innerHTML = html;
+            document.querySelectorAll('.removeWishlistBtn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let id = parseInt(btn.dataset.id);
+                    wishlist = wishlist.filter(w => w.id !== id);
+                    localStorage.setItem('nebula_wishlist', JSON.stringify(wishlist));
+                    updateWishlistUI();
+                    if (typeof showToast === 'function') showToast("Removed from wishlist");
+                });
+            });
+        }
+        function addToWishlist(product) {
+            if (!wishlist.find(w => w.id === product.id)) {
+                wishlist.push(product);
+                localStorage.setItem('nebula_wishlist', JSON.stringify(wishlist));
+                updateWishlistUI();
+                alert("Added to Wishlist! ❤️");
+            } else alert("Already in wishlist");
+        }
+        updateWishlistUI();
+
+        // Event listeners for Wishlist buttons (dynamic)
+        document.body.addEventListener('click', (e) => {
+            if (e.target.closest('.wishlistBtn')) {
+                const card = e.target.closest('.food-card');
+                if (card && card.dataset.product) {
+                    const prod = JSON.parse(card.dataset.product);
+                    addToWishlist(prod);
+                }
+            }
+            if (e.target.closest('.addToCartBtn')) {
+                alert("🚀 Item added to cart! Complete order via WhatsApp.");
+            }
+        });
+        document.getElementById('wishlistIconBtn').addEventListener('click', () => {
+            const drawer = new bootstrap.Offcanvas(document.getElementById('wishlistDrawer'));
+            drawer.show();
+        });
+        // Cart placeholder
+        document.getElementById('cartIcon').addEventListener('click', () => alert("Nebula Cart: Use WhatsApp for instant ordering!"));
+        // Dark mode toggle
+        let dark = true;
+        document.getElementById('darkToggle').addEventListener('click', () => {
+            if (dark) { document.body.style.backgroundColor = '#f8f4eb'; document.body.style.color = '#050505'; dark = false; }
+            else { document.body.style.backgroundColor = '#050505'; document.body.style.color = '#f8f4eb'; dark = true; }
+        });
+        // GSAP and Loader
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.glass-card, .food-card, .chef-card').forEach(el => { gsap.from(el, { scrollTrigger: { trigger: el, start: "top 85%" }, opacity: 0, y: 40, duration: 0.7 }) });
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(c => { let target = +c.dataset.target; gsap.to(c, { scrollTrigger: { trigger: c, start: "top 80%" }, innerText: target, duration: 2, snap: { innerText: 1 }, onUpdate: function () { c.innerText = Math.floor(this.targets()[0].innerText) } }) });
+        let progress = 0, loaderInt = setInterval(() => { progress += Math.random() * 15; if (progress >= 100) { clearInterval(loaderInt); gsap.to('#preloader', { autoAlpha: 0, duration: 0.8, onComplete: () => document.getElementById('preloader').remove() }); } document.getElementById('loaderProgress').style.width = progress + '%'; }, 150);
+        // Custom cursor
+        const cursor = document.querySelector('.custom-cursor'), dot = document.querySelector('.cursor-dot');
+        document.addEventListener('mousemove', (e) => { gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 }); gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.05 }); });
+        document.querySelectorAll('a,button,.food-card').forEach(el => { el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(1.5)'; }); el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; }) });
+        // Floating particles
+        setInterval(() => { let p = document.createElement('div'); p.classList.add('floating-particle'); p.style.width = Math.random() * 150 + 20 + 'px'; p.style.height = p.style.width; p.style.left = Math.random() * 100 + '%'; p.style.bottom = '-50px'; p.style.animation = 'floatUp 8s linear'; document.body.appendChild(p); setTimeout(() => p.remove(), 8000); }, 2000);
+        const style = document.createElement('style'); style.textContent = `@keyframes floatUp{0%{transform:translateY(0) rotate(0deg); opacity:0.4}100%{transform:translateY(-120vh) rotate(360deg); opacity:0}} .floating-particle{position:fixed; pointer-events:none; background: radial-gradient(circle, #ffb800, #ff7b00); filter:blur(12px); z-index:1;}`; document.head.appendChild(style);
+        VanillaTilt.init(document.querySelectorAll(".food-card"), { max: 8, speed: 400, glare: true, "max-glare": 0.3 });
+        // WhatsApp floating button already
+        const wabtn = document.createElement('div'); wabtn.innerHTML = '<i class="fab fa-whatsapp fa-3x" style="color:#25D366"></i>'; wabtn.style.position = 'fixed'; wabtn.style.bottom = '25px'; wabtn.style.right = '25px'; wabtn.style.zIndex = '999'; wabtn.style.cursor = 'pointer'; wabtn.onclick = () => window.open('https://wa.me/+923018570942?text=I%20want%20to%20order%20Nebula%20Burger', '_blank'); document.body.appendChild(wabtn);
+    </script>
+</body>
+
+</html>
